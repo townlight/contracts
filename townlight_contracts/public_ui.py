@@ -67,7 +67,7 @@ def render_public_lookup_page() -> str:
     <article class="card large"><p class="kicker">Boundary</p><h2>No official legal interpretation</h2><div class="result warning"><p>Townlight Contracts does not interpret legal obligations, approve renewals, provide legal advice, call live LLMs, execute contracts, or replace the contract system of record.</p></div></article>
   </section>
 </main>
-<footer><p>Townlight Contracts is part of the AGPL-3.0 Townlight open-source municipal AI project.</p></footer>
+<footer><p>Townlight Contracts is part of the Apache-2.0 Townlight open-source municipal AI project. Code: Apache-2.0 · Documents: CC BY 4.0</p></footer>
 </body>
 </html>
 """
