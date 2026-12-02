@@ -2,6 +2,8 @@
 
 ## 0.2.1 - Windows maintenance
 
+License note: versions already released keep the license they shipped with (AGPL-3.0-only); new versions are Apache-2.0 for code and CC BY 4.0 for documents.
+
 Include current staff authorization and package metadata corrections in the Windows maintenance composition.
 
 ## 0.2.0
