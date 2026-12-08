@@ -33,4 +33,4 @@ def test_health_endpoint_reports_versions() -> None:
     assert payload["status"] == "ok"
     assert payload["service"] == "townlight_contracts"
     assert payload["version"] == "0.2.1"
-    assert payload["townlight_core_version"] == "1.3.0.dev2"
+    assert payload["townlight_core_version"] == "1.3.0.dev3"
