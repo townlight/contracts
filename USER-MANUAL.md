@@ -35,7 +35,7 @@ Current state: `0.2.1` contract repository foundation plus registry persistence 
 
 ## For IT and Technical Staff
 
-Townlight Contracts is a FastAPI Python package pinned to `townlight-core==1.3.0.dev2`. The current runtime exposes:
+Townlight Contracts is a FastAPI Python package pinned to `townlight-core==1.3.0.dev3`. The current runtime exposes:
 
 - `GET /`
 - `GET /health`
@@ -63,7 +63,7 @@ Set `TOWNLIGHT_CONTRACTS_REGISTRY_DB_URL` to enable local SQLAlchemy-backed cont
 ```mermaid
 flowchart LR
   Staff["Clerk / legal / finance / department managers"] --> Townlight Contracts["Townlight Contracts"]
-  Townlight Contracts --> CivicCore["Townlight Core 1.3.0.dev2"]
+  Townlight Contracts --> CivicCore["Townlight Core 1.3.0.dev3"]
   Townlight Contracts -. future file links .-> CivicRecords["CivicRecords AI v1.4.0"]
   Townlight Contracts --> Export["Public-records export checklist"]
 ```

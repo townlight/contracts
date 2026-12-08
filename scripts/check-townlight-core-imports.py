@@ -4,7 +4,7 @@ import re
 import sys
 from pathlib import Path
 
-# Authentication is a real contract in pinned Core 1.3.0.dev2.
+# Authentication is a real contract in pinned Core 1.3.0.dev3.
 # Keep unrelated placeholder prohibitions; permit the shared fail-closed staff gate.
 PLACEHOLDERS = {
     "audit",
