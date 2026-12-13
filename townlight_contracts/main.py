@@ -3,11 +3,11 @@
 import os
 from datetime import date
 
-from townlight_core import __version__ as TOWNLIGHT_CORE_VERSION
-from townlight_core.auth import staff_key_gate
 from fastapi import Depends, FastAPI, HTTPException
 from fastapi.responses import HTMLResponse
 from pydantic import BaseModel
+from townlight_core import __version__ as TOWNLIGHT_CORE_VERSION
+from townlight_core.auth import staff_key_gate
 
 from townlight_contracts import __version__
 from townlight_contracts.clause_lookup import lookup_clause_topics
@@ -17,7 +17,6 @@ from townlight_contracts.persistence import ContractRegistryRepository, StoredRe
 from townlight_contracts.public_ui import render_public_lookup_page
 from townlight_contracts.records_export import build_contract_records_export
 from townlight_contracts.renewal_visibility import summarize_renewal_visibility
-
 
 app = FastAPI(
     title='Townlight Contracts',
