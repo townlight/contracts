@@ -1,6 +1,7 @@
 """Standalone staff APIs must fail closed, independent of Windows session auth."""
 import pytest
 from fastapi.testclient import TestClient
+
 from townlight_contracts.main import app
 
 client = TestClient(app)

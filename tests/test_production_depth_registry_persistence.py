@@ -4,9 +4,8 @@ from pathlib import Path
 
 from fastapi.testclient import TestClient
 
-from townlight_contracts.main import app, _dispose_registry_repository
+from townlight_contracts.main import _dispose_registry_repository, app
 from townlight_contracts.persistence import ContractRegistryRepository
-
 
 client = TestClient(app, headers={"X-Townlight-Contracts-Staff-Key": "test-only-key", "X-Townlight-Contracts-Role": "staff"})
 

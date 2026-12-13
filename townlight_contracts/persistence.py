@@ -9,7 +9,6 @@ from sqlalchemy import Engine, create_engine
 from townlight_contracts.contract_registry import ContractRecord, register_contract_stub
 from townlight_contracts.renewal_visibility import summarize_renewal_visibility
 
-
 metadata = sa.MetaData()
 
 contract_registry_records = sa.Table(
