@@ -6,7 +6,7 @@ Windows 1.13.0.1 moves the suite to Townlight Core 1.3.0.dev4, which adds ShareP
 
 This module is released as part of the Townlight Windows suite. For the current release, see Townlight Windows 1.13.0.1.
 
-For an existing city, make and verify a backup, close Townlight, run the signed Windows 1.13.0.1 MSI, then reopen Townlight under the same Windows account and existing profile. Hosted upgrades from 1.10.0.1 and 1.12.0.1 passed acceptance; an upgrade from 1.11.0.1 was not checked.
+For an existing city, make and verify a backup, close Townlight, run the signed Windows 1.13.0.1 MSI, then reopen Townlight under the same Windows account and existing profile. Townlight for Windows 1.13.0.1 was tested on the exact signed installer: a fresh installation and upgrades from 1.10.0.1, 1.11.0.1 and 1.12.0.1 passed, and uninstall kept every city data file unchanged. These tests use synthetic data and a test portal, not real city data.
 
 Earlier releases
 
