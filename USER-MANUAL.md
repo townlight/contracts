@@ -1,3 +1,7 @@
+<a id="townlight_contracts-user-manual"></a>
+
+# Townlight Contracts User Manual
+
 ## Windows 1.13.0.1 current release
 
 Townlight for Windows 1.13.0.1 is the current signed public beta. See the [release notes](https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.13.0.1) and [acceptance record](https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.1/ACCEPTANCE-Windows-1.13.0.1.md).
@@ -15,10 +19,6 @@ For an existing city, make and verify a backup, close Townlight, run the signed 
 Windows 1.9.1.1 improved the clerk workflows for Records, Meetings, and Code, added Open Hall icons, and fixed the ten-second Station preview.
 
 [Release and downloads](https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.9.1.1) · [Acceptance and limits](https://github.com/townlight/townlight/releases/download/townlight-windows-v1.9.1.1/ACCEPTANCE-Windows-1.9.1.1.md).
-
-<a id="townlight_contracts-user-manual"></a>
-
-# Townlight Contracts User Manual
 
 ## Shared meeting imports · Windows 1.8.1.1
 
@@ -90,8 +90,8 @@ ALTER SCHEMA civiccontracts RENAME TO townlight_contracts;
 COMMIT;
 ```
 
-## Standalone staff API authentication — unreleased source correction
+## Standalone staff API authentication
 
 The standalone `/api/v1/townlight_contracts/` endpoints require `X-Townlight-Contracts-Role: staff` and `X-Townlight-Contracts-Staff-Key: <configured secret>`. Set `TOWNLIGHT_CONTRACTS_STAFF_API_KEY` in the service environment; never place the secret in URLs or public examples. Missing configuration returns 503; missing, invalid or non-staff credentials return 403. Health and the deterministic sample page remain public. This reuses Core's staff-key contract and is not individual staff-account administration.
 
-The installed Windows suite uses its existing named staff sessions and role checks through `municipal_staff.py`, rather than this standalone API. This source correction is not present in the unchanged Windows 1.8.1.1 MSI.
+The installed Windows suite uses its existing named staff sessions and role checks, rather than this standalone API.

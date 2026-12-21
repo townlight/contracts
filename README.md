@@ -1,3 +1,9 @@
+<a id="townlight_contracts"></a>
+
+# Townlight Contracts
+
+Townlight Contracts is the Townlight module for central contract registry support, clause topic lookup, expiration tracking, renewal visibility, and public-records-aware exports.
+
 ## Windows 1.13.0.1 current release
 
 Townlight for Windows 1.13.0.1 is the current signed public beta. See the [release notes](https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.13.0.1) and [acceptance record](https://github.com/townlight/townlight/releases/download/townlight-windows-v1.13.0.1/ACCEPTANCE-Windows-1.13.0.1.md).
@@ -16,10 +22,6 @@ Windows 1.9.1.1 improved the clerk workflows for Records, Meetings, and Code, ad
 
 [Release and downloads](https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.9.1.1) · [Acceptance and limits](https://github.com/townlight/townlight/releases/download/townlight-windows-v1.9.1.1/ACCEPTANCE-Windows-1.9.1.1.md).
 
-<a id="townlight_contracts"></a>
-
-# Townlight Contracts
-
 ## Shared meeting imports · Windows 1.8.1.1
 
 Windows 1.8.1.1 added shared meeting imports for 31 source families, with 34 supported source/format pairs. Installed Windows Sandbox checks exercised preview, save and durable readback using public captures and fixtures, plus the documented Townlight handoffs. These checks do not establish automatic discovery on every live portal or a complete retest of every module.
@@ -28,8 +30,6 @@ Windows 1.8.1.1 added shared meeting imports for 31 source families, with 34 sup
 
 Windows 1.9.1.1 contained Station 0.4.4, Records 1.8.0.dev4, Townlight Runtime 0.3.3 and Meetings 1.0.6. The release acceptance summary identifies the verified workflows and the builds that produced the evidence.
 
-
-Townlight Contracts is the Townlight module for central contract registry support, clause topic lookup, expiration tracking, renewal visibility, and public-records-aware exports.
 
 ## In the Windows suite
 
@@ -89,8 +89,8 @@ bash scripts/verify-release.sh
 Code: Apache-2.0. See [LICENSE](LICENSE).
 Documentation is CC BY 4.0.
 
-## Standalone staff API authentication — unreleased source correction
+## Standalone staff API authentication
 
 The standalone `/api/v1/townlight_contracts/` endpoints require `X-Townlight-Contracts-Role: staff` and `X-Townlight-Contracts-Staff-Key: <configured secret>`. Set `TOWNLIGHT_CONTRACTS_STAFF_API_KEY` in the service environment; never place the secret in URLs or public examples. Missing configuration returns 503; missing, invalid or non-staff credentials return 403. Health and the deterministic sample page remain public. This reuses Core's staff-key contract and is not individual staff-account administration.
 
-The installed Windows suite uses its existing named staff sessions and role checks through `municipal_staff.py`, rather than this standalone API. This source correction is not present in the unchanged Windows 1.8.1.1 MSI.
+The installed Windows suite uses its existing named staff sessions and role checks, rather than this standalone API.
