@@ -20,7 +20,7 @@ Windows 1.9.1.1 improved the clerk workflows for Records, Meetings, and Code, ad
 
 Release and downloads · Acceptance and limits.
 
-Shared meeting imports · Windows 1.8.1.1
+Earlier release: shared meeting imports · Windows 1.8.1.1
 
 Windows 1.8.1.1 added shared meeting imports for 31 source families, with 34 supported source/format pairs. Installed Windows Sandbox checks exercised preview, save and durable readback using public captures and fixtures, plus the documented Townlight handoffs. These checks do not establish automatic discovery on every live portal or a complete retest of every module.
 
@@ -30,7 +30,7 @@ Windows 1.9.1.1 contained Station 0.4.4, Records 1.8.0.dev4, Townlight Runtime 0
 
 In the Windows suite
 
-Register executed agreements, store their signed PDFs, and track staff-entered renewal deadlines. Install the signed Townlight Windows beta 1.13.0.1 and select the full profile. See the staff operating guide. The package examples below describe the standalone development interface.
+Register executed agreements, store their signed PDFs, and track staff-entered renewal deadlines. Install the signed Townlight Windows beta 1.13.0.1 and choose the profile labeled Townlight Inspections candidate (it installs all 22 modules). See the staff operating guide. The package examples below describe the standalone development interface.
 
 Current state: v0.2.1 contract repository foundation plus registry persistence release. This repo ships a FastAPI package, health/root endpoints, documentation gates, deterministic sample contract registry, clause topic lookup, expiration tracking helper, renewal visibility helper, optional database-backed contract registry and renewal visibility records, public-records export checklist, and accessible public sample UI at /townlight_contracts, aligned to townlight-core==1.3.0.dev4. It does not ship live contract management platforms, official legal interpretation, legal advice, live LLM calls, contract execution workflows, or contract system-of-record integrations.
 

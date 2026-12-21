@@ -20,7 +20,7 @@ Windows 1.9.1.1 improved the clerk workflows for Records, Meetings, and Code, ad
 
 [Release and downloads](https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.9.1.1) · [Acceptance and limits](https://github.com/townlight/townlight/releases/download/townlight-windows-v1.9.1.1/ACCEPTANCE-Windows-1.9.1.1.md).
 
-## Shared meeting imports · Windows 1.8.1.1
+## Earlier release: shared meeting imports · Windows 1.8.1.1
 
 Windows 1.8.1.1 added shared meeting imports for 31 source families, with 34 supported source/format pairs. Installed Windows Sandbox checks exercised preview, save and durable readback using public captures and fixtures, plus the documented Townlight handoffs. These checks do not establish automatic discovery on every live portal or a complete retest of every module.
 
@@ -35,7 +35,7 @@ Townlight Contracts helps city staff keep contract records, clause topics, expir
 
 ## In the Windows suite
 
-Register executed agreements, store their signed PDFs, and track staff-entered renewal deadlines. Install the [signed Townlight Windows beta 1.13.0.1](https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.13.0.1) and select the full profile. See the [staff operating guide](https://townlight.github.io/manuals/windows-staff-workflows.html#contracts). The package examples below describe the standalone development interface.
+Register executed agreements, store their signed PDFs, and track staff-entered renewal deadlines. Install the [signed Townlight Windows beta 1.13.0.1](https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.13.0.1) and choose the profile labeled Townlight Inspections candidate (it installs all 22 modules). See the [staff operating guide](https://townlight.github.io/manuals/windows-staff-workflows.html#contracts). The package examples below describe the standalone development interface.
 
 Current state: `0.2.1` contract repository foundation plus registry persistence release. Townlight Contracts can optionally save contract registry and renewal visibility records when IT configures `TOWNLIGHT_CONTRACTS_REGISTRY_DB_URL`. Townlight Contracts does not provide official legal interpretation, legal advice, live contract management platforms, live LLM calls, contract execution workflows, renewal approvals, or contract system-of-record updates. Staff own every decision.
 
@@ -68,10 +68,10 @@ Set `TOWNLIGHT_CONTRACTS_REGISTRY_DB_URL` to enable local SQLAlchemy-backed cont
 
 ```mermaid
 flowchart LR
-  Staff["Clerk / legal / finance / department managers"] --> Townlight Contracts["Townlight Contracts"]
-  Townlight Contracts --> CivicCore["Townlight Core 1.3.0.dev4"]
-  Townlight Contracts -. future file links .-> CivicRecords["CivicRecords AI v1.4.0"]
-  Townlight Contracts --> Export["Public-records export checklist"]
+  Staff["Clerk / legal / finance / department managers"] --> ContractsApp["Townlight Contracts"]
+  ContractsApp --> Core["Townlight Core 1.3.0.dev4"]
+  ContractsApp -. planned file links .-> Records["Townlight Records"]
+  ContractsApp --> Export["Public-records export checklist"]
 ```
 
 Townlight Contracts depends on Townlight Core. Townlight Core does not depend on Townlight Contracts. Townlight Contracts v0.2.1 uses deterministic sample contract data plus optional local registry persistence; live contract management platforms, Townlight Records file links, staff review queues, and production contract-system integrations are future work.
@@ -79,16 +79,12 @@ Townlight Contracts depends on Townlight Core. Townlight Core does not depend on
 ## Upgrading standalone PostgreSQL data
 
 Stop the old service and back up its PostgreSQL database. In the same database,
-verify that the old schema exists and the new schema does not. As the schema
-owner, run the following in a transaction, then start the upgraded service
-and check that existing records are present. The operation keeps the tables
-and data in the same database. SQLite files require no schema rename.
+verify that the old schema exists and the new schema does not. Ask the database
+owner to rename the existing application schema to the new name in one
+transaction, then start the upgraded service and check that existing records
+are present. The operation keeps the tables and data in the same database.
+SQLite files require no schema rename.
 
-```sql
-BEGIN;
-ALTER SCHEMA civiccontracts RENAME TO townlight_contracts;
-COMMIT;
-```
 
 ## Standalone staff API authentication
 
