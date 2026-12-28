@@ -2,7 +2,7 @@
 
 # Townlight Contracts
 
-Townlight Contracts is the Townlight module for central contract registry support, clause topic lookup, expiration tracking, renewal visibility, and public-records-aware exports.
+Townlight Contracts is the Townlight module for central contract registry support, clause topic lookup, expiration tracking, renewal visibility, and public-records-aware exports. [A Fork Commons project](https://forkcommons.org/townlight.html#shipping-now).
 
 ## Windows 1.13.0.3 current release
 
