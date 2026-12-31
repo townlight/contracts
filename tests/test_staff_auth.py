@@ -5,7 +5,7 @@ from fastapi.testclient import TestClient
 from townlight_contracts.main import app
 
 client = TestClient(app)
-ROUTES = [(next(iter(r.methods)), r.path) for r in app.routes if r.path.startswith('/api/v1/')]
+ROUTES = [(next(iter(r.methods)), r.path) for r in app.routes if r.path.startswith('/api/v1/townlight_contracts/')]
 
 @pytest.mark.parametrize('method,path', ROUTES)
 def test_staff_auth_missing_configuration(monkeypatch, method, path):

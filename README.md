@@ -35,7 +35,7 @@ Windows 1.9.1.1 contained Station 0.4.4, Records 1.8.0.dev4, Townlight Runtime 0
 
 Register executed agreements, store their signed PDFs, and track staff-entered renewal deadlines. Install the [signed Townlight Windows beta 1.13.0.3](https://github.com/townlight/townlight/releases/tag/townlight-windows-v1.13.0.3) and choose the profile labeled Townlight Inspections candidate (it installs all 23 modules). See the [staff operating guide](https://townlight.github.io/manuals/windows-staff-workflows.html#contracts). The package examples below describe the standalone development interface.
 
-Current state: **v0.2.1 contract repository foundation plus registry persistence release**. This repo ships a FastAPI package, health/root endpoints, documentation gates, deterministic sample contract registry, clause topic lookup, expiration tracking helper, renewal visibility helper, optional database-backed contract registry and renewal visibility records, public-records export checklist, and accessible public sample UI at `/townlight_contracts`, aligned to `townlight-core==1.3.0.dev4`. It does **not** ship live contract management platforms, official legal interpretation, legal advice, live LLM calls, contract execution workflows, or contract system-of-record integrations.
+Current state: **v0.2.1 contract repository foundation plus registry persistence release**. This repo ships a FastAPI package, health/root endpoints, documentation gates, deterministic sample contract registry, clause topic lookup, expiration tracking helper, renewal visibility helper, optional database-backed contract registry and renewal visibility records, public-records export checklist, and accessible public sample UI at `/townlight_contracts`, aligned to `townlight-core==1.3.0.dev5`. It does **not** ship live contract management platforms, official legal interpretation, legal advice, live LLM calls, contract execution workflows, or contract system-of-record integrations.
 
 <a id="what-townlight_contracts-does"></a>
 
@@ -83,6 +83,18 @@ python -m pip install -e ".[dev]"
 python -m pytest -q
 bash scripts/verify-release.sh
 ```
+
+## Agent-Ready Standard v1.0
+
+Townlight Contracts implements the [ForkCommons Agent-Ready Standard v1.0](https://github.com/forkcommons/.github/blob/main/docs/AGENT-READY-STANDARD.md).
+
+- **Signed Windows release `townlight-windows-v1.13.0.3`:** Level 1. `install-manifest.json` describes the signed MSI, checksums, silent install, headless bootstrap, and `/health` probe; the MSI ships Townlight Contracts 0.2.1 with Townlight Core 1.3.0.dev4.
+- **Unreleased `main` (Townlight Core 1.3.0.dev5):** Level 3. Adds `/robots.txt`, `/llms.txt`, `/api/v1/public/openapi.json`, operator-managed public-agent policy and per-client rate limit, scoped delegated Bearer tokens, `POST /api/v1/agent/mcp` (tool `contracts_health`), and a bounded persisted audit log.
+- **Public routes:** `GET /health` (exempt), `GET /`, and `GET /townlight_contracts`.
+- **Operator controls (API-only on unreleased `main`; dedicated UI/CLI pending):** `/api/v1/agent/policy`, `/api/v1/agent/tokens`, `DELETE /api/v1/agent/tokens/{id}`, `/api/v1/agent/audit`, secured by the staff-key contract (`X-Townlight-Contracts-Staff-Key` matching `TOWNLIGHT_CONTRACTS_STAFF_API_KEY` plus `X-Townlight-Contracts-Role: staff`).
+- **Human-only gates:** delegated agent Bearer tokens are blocked on the staff-only contract API routes (`/api/v1/townlight_contracts/*`), Agent Access controls, and API docs (`/openapi.json`, `/docs`, `/redoc`, `/favicon.ico`, `/docs/oauth2-redirect`). The staff API routes also require the staff-key contract; `POST /api/v1/townlight_contracts/registry` and `POST /api/v1/townlight_contracts/renewals/summary` persist a record when `TOWNLIGHT_CONTRACTS_REGISTRY_DB_URL` is configured (stateless otherwise).
+- Turning public agent access off returns `403 public_agents_disabled` on the shared public routes (`/`, `/townlight_contracts`) and discovery (`/llms.txt`, `/api/v1/public/openapi.json`) for human visitors until it is turned back on; `/health`, `/robots.txt`, and the staff-only contract API routes keep working.
+- See [docs/AGENT-API.md](docs/AGENT-API.md), [docs/llms.txt](docs/llms.txt), and [install-manifest.json](install-manifest.json).
 
 ## License
 

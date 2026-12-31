@@ -20,6 +20,8 @@
 
 Run `bash scripts/verify-release.sh` before every push or release.
 
+- Agent-Ready Standard v1.0 changes must keep `install-manifest.json`, `docs/AGENT-API.md`, `docs/llms.txt`, live `/llms.txt`, and `tests/test_agent_ready.py` in sync, and must pass the `agent-manifest` CI job.
+
 ## CHECK TESTS TWICE RULE (Scott, Dec 10 2026) - every project, every agent, every time
 
 Check every test twice before you run it, dispatch it, or build on it. Every time. No exceptions.
