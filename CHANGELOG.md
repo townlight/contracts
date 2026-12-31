@@ -1,5 +1,18 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+
+- Added ForkCommons Agent-Ready Standard v1.0 support on unreleased `main` (Level 3): `/robots.txt`, `/llms.txt`, `/api/v1/public/openapi.json`, operator-managed public-agent policy and per-client rate limit, scoped delegated Bearer tokens, `POST /api/v1/agent/mcp` with the `contracts_health` tool, and a bounded persisted audit log.
+- Added `install-manifest.json` (Level 1 for the signed Windows `townlight-windows-v1.13.0.3` release; `unreleased_main_level` 3), `docs/AGENT-API.md`, and `docs/llms.txt`.
+- Human-only gates block delegated agent Bearer tokens on the staff-only contract API routes (`/api/v1/townlight_contracts/*`), Agent Access controls, and API docs and blocked docs paths (`/openapi.json`, `/docs`, `/redoc`, `/favicon.ico`, `/docs/oauth2-redirect`).
+
+### Changed
+
+- Updated the Townlight Core dependency pin to `townlight-core==1.3.0.dev5`.
+- Documented that the staff-only contract API routes require the `X-Townlight-Contracts-Staff-Key` staff key and that the registry and renewal summary POST routes persist when `TOWNLIGHT_CONTRACTS_REGISTRY_DB_URL` is configured.
+
 ## 0.2.1 - Windows maintenance
 
 License note: versions already released keep the license they shipped with (AGPL-3.0-only); new versions are Apache-2.0 for code and CC BY 4.0 for documents.

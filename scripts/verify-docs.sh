@@ -34,6 +34,11 @@ required=(
   "townlight_contracts/renewal_visibility.py"
   "townlight_contracts/records_export.py"
   "townlight_contracts/public_ui.py"
+  "docs/AGENT-API.md"
+  "docs/llms.txt"
+  "install-manifest.json"
+  "townlight_contracts/agent_ready.py"
+  "tests/test_agent_ready.py"
 )
 
 echo "==> Required-artifact check"

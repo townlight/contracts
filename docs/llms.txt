@@ -1,0 +1,34 @@
+# Townlight Contracts
+
+> Contract repository, clause lookup, expiration tracking, renewal visibility, and public-records-aware export support for Townlight.
+
+Version: 0.2.1
+Standard: ForkCommons Agent-Ready Standard v1.0
+- Public agent read access (ai-input): on
+- AI model training crawlers (ai-train): off
+
+## Public Read-Only & Discovery
+- OpenAPI (public routes only): `/api/v1/public/openapi.json`
+- Crawler policy: `/robots.txt`
+- `/health`
+- `/`
+- `/townlight_contracts`
+
+## Delegated Agent Access (Operator-Controlled, Default Off)
+- MCP JSON-RPC endpoint: `POST /api/v1/agent/mcp` (requires scoped `Authorization: Bearer tl_agent_...` token and operator opt-in; operator controls are API-only on unreleased `main`, dedicated UI/CLI pending).
+- Operator controls (human operator session only; API-only on unreleased `main`, dedicated UI/CLI pending): `/api/v1/agent/policy`, `/api/v1/agent/tokens`, `DELETE /api/v1/agent/tokens/{id}`, `/api/v1/agent/audit`.
+
+## Human-Only Gates
+- Policy changes and token administration require an authenticated human operator session and are blocked for agent Bearer tokens.
+- Standalone staff API routes (`/api/v1/townlight_contracts/*`, including persisted contract registry and renewal visibility routes): agent tokens are blocked on all of them. These routes also require the staff-key contract (`X-Townlight-Contracts-Role: staff` and `X-Townlight-Contracts-Staff-Key` matching `TOWNLIGHT_CONTRACTS_STAFF_API_KEY`).
+- API docs and blocked docs paths (`/openapi.json`, `/docs`, `/redoc`, `/favicon.ico`, `/docs/oauth2-redirect`) are blocked for agent Bearer tokens.
+
+## Operator Control Surface Status
+- Agent Access policy, token, and audit controls are API-only on unreleased `main`; a dedicated Agent Access UI panel or CLI is pending.
+- Turning public agent access off also returns 403 `public_agents_disabled` on the shared public routes (`/`, `/townlight_contracts`) for human visitors until it is turned back on; `/health` and `/robots.txt` remain available, and the staff-only contract API routes (`/api/v1/townlight_contracts/*`) keep working.
+- Public rate limiting uses one shared per-client bucket across discovery (`/llms.txt`, `/api/v1/public/openapi.json`) and the public routes (`/`, `/townlight_contracts`).
+
+## References
+- Repository: https://github.com/townlight/contracts
+- Documentation: https://townlight.github.io/manuals/contracts.html
+- Agent API guide: https://github.com/townlight/contracts/blob/main/docs/AGENT-API.md

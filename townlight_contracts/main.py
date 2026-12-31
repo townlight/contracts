@@ -10,6 +10,7 @@ from townlight_core import __version__ as TOWNLIGHT_CORE_VERSION
 from townlight_core.auth import staff_key_gate
 
 from townlight_contracts import __version__
+from townlight_contracts.agent_ready import mount_contracts_agent_ready
 from townlight_contracts.clause_lookup import lookup_clause_topics
 from townlight_contracts.contract_registry import register_contract_stub
 from townlight_contracts.expiration_tracker import build_expiration_plan
@@ -241,3 +242,6 @@ def _stored_renewal_response(stored: StoredRenewalSummary) -> dict[str, object]:
         "staff_review_required": stored.staff_review_required,
         "created_at": stored.created_at.isoformat(),
     }
+
+
+mount_contracts_agent_ready(app)
