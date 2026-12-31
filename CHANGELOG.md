@@ -10,8 +10,9 @@
 
 ### Changed
 
-- Updated the Townlight Core dependency pin to `townlight-core==1.3.0.dev5`.
+- Updated the Townlight Core dependency pin to `townlight-core==1.3.0.dev6`.
 - Documented that the staff-only contract API routes require the `X-Townlight-Contracts-Staff-Key` staff key and that the registry and renewal summary POST routes persist when `TOWNLIGHT_CONTRACTS_REGISTRY_DB_URL` is configured.
+- Pinned GitHub Actions workflow references to commit SHAs and added trailing-newline (`%0A`) and root-path regression coverage for public policy, rate limiting, and MCP routing.
 
 ## 0.2.1 - Windows maintenance
 
