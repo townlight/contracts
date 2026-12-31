@@ -36,7 +36,6 @@ PUBLIC_ROUTES = (
     "/",
     "/townlight_contracts",
 )
-_PUBLIC_POST_ROUTES: tuple[str, ...] = ()
 _DISCOVERY_EXACT_PATHS = frozenset(
     {
         "/",
@@ -101,23 +100,8 @@ def resolve_agent_access_path() -> Path:
     )
 
 
-def _route_matches_template(route: str, path: str) -> bool:
-    route_parts = route.split("/")
-    path_parts = path.split("/")
-    if len(route_parts) != len(path_parts):
-        return False
-    for route_part, path_part in zip(route_parts, path_parts, strict=True):
-        if route_part.startswith("{") and route_part.endswith("}"):
-            if not path_part:
-                return False
-            continue
-        if route_part != path_part:
-            return False
-    return True
-
-
 def is_public_agent_read_path(path: str) -> bool:
-    """Return True for discovery, public read-only, public compute, and core agent routes."""
+    """Return True for discovery, public read-only, and core agent routes."""
     if path in _DISCOVERY_EXACT_PATHS:
         return True
     if path == AGENT_ROUTES_PREFIX or path.startswith(AGENT_ROUTES_PREFIX + "/"):
@@ -130,10 +114,6 @@ def is_public_agent_read_path(path: str) -> bool:
         if route.endswith("/"):
             base = route.rstrip("/")
             if path == base or path.startswith(route):
-                return True
-            continue
-        if "{" in route:
-            if _route_matches_template(route, path):
                 return True
             continue
         if path == route:
@@ -203,10 +183,8 @@ def _make_llms_wrapper(original: Any) -> Any:
             "- Policy changes and token administration require an authenticated human operator session and are blocked for agent Bearer tokens.",
             "- Policy changes and token administration require an authenticated human operator session and are blocked for agent Bearer tokens.\n"
             "- Standalone staff API routes (`/api/v1/townlight_contracts/*`, including persisted contract registry and renewal visibility routes): agent tokens are blocked on all of them. These routes also require the staff-key contract (`X-Townlight-Contracts-Role: staff` and `X-Townlight-Contracts-Staff-Key` matching `TOWNLIGHT_CONTRACTS_STAFF_API_KEY`).\n"
-            "- API docs (`/openapi.json`, `/docs`, `/redoc`, `/favicon.ico`, `/docs/oauth2-redirect`) are blocked for agent Bearer tokens.",
+            "- API docs and blocked docs paths (`/openapi.json`, `/docs`, `/redoc`, `/favicon.ico`, `/docs/oauth2-redirect`) are blocked for agent Bearer tokens.",
         )
-        for route in _PUBLIC_POST_ROUTES:
-            text = text.replace(f"- `{route}`\n", f"- POST `{route}`\n")
         if "## Operator Control Surface Status" not in text:
             status_block = _LLMS_STATUS_SECTION.lstrip("\n")
             if "## References" in text:

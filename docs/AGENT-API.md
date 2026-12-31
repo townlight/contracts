@@ -2,7 +2,7 @@
 
 Townlight Contracts implements the [ForkCommons Agent-Ready Standard v1.0](https://github.com/forkcommons/.github/blob/main/docs/AGENT-READY-STANDARD.md).
 
-- **Tagged Windows release `townlight-windows-v1.13.0.3` (`1.13.0.3`):** Level 1. `install-manifest.json` describes the signed `Townlight-Windows-x64-1.13.0.3.msi`, its `SHA256SUMS-Windows-1.13.0.3.txt`, silent installation, headless bootstrap, and the `/health` probe. The Windows 1.13.0.3 MSI ships Townlight Contracts 0.2.1 with Townlight Core 1.3.0.dev4.
+- **Tagged Windows release `townlight-windows-v1.13.0.3` (`1.13.0.3`):** Level 1. `install-manifest.json` describes the signed `Townlight-Windows-x64-1.13.0.3.msi`, its `SHA256SUMS-Windows-1.13.0.3.txt`, silent installation, headless bootstrap, and the `/health` probe. The Windows 1.13.0.3 MSI ships Townlight Contracts 0.2.1 with Townlight Core 1.3.0.dev4. Choose the profile labeled Townlight Inspections candidate during installation (it installs all 23 modules).
 - **Unreleased `main` (Townlight Contracts 0.2.1 + Townlight Core 1.3.0.dev5):** Level 3. Adds runtime discovery endpoints (`/robots.txt`, `/llms.txt`, `/api/v1/public/openapi.json`), operator-managed public-agent policy and rate limits, scoped delegated Bearer tokens, the `POST /api/v1/agent/mcp` JSON-RPC endpoint, and the persisted agent audit log.
 
 > **Operator control surface status on unreleased `main`:** The Level 3 operator controls are exposed as authenticated operator API routes (`/api/v1/agent/policy`, `/api/v1/agent/tokens`, `DELETE /api/v1/agent/tokens/{id}`, `/api/v1/agent/audit`) secured by the staff-key contract (`X-Townlight-Contracts-Staff-Key` matching `TOWNLIGHT_CONTRACTS_STAFF_API_KEY` plus `X-Townlight-Contracts-Role: staff`; unconfigured key returns `503`, wrong role or missing/invalid key returns `403`). A dedicated Agent Access UI panel or CLI command is pending; the API routes are the complete control surface today.
@@ -17,7 +17,7 @@ Townlight Contracts implements the [ForkCommons Agent-Ready Standard v1.0](https
 | Public/MCP rate limit (per client IP or token/min) | `60` (`1..=600`) | `TOWNLIGHT_CONTRACTS_AGENT_RATE_LIMIT_PER_MINUTE` | Falls back to `60` (warning logged) |
 | Agent Access sidecar path | Platform default (see below) | `TOWNLIGHT_CONTRACTS_AGENT_ACCESS_PATH` | Overrides profile/testing defaults |
 
-The sidecar path resolves in this order: `TOWNLIGHT_CONTRACTS_AGENT_ACCESS_PATH`, `TOWNLIGHT_PROFILE_ROOT/agent-access/townlight-contracts.json`, a per-process temporary file when `TOWNLIGHT_CONTRACTS_TESTING=1`, `%LOCALAPPDATA%\CivicSuite\agent-access\townlight-contracts.json` on Windows, and `~/.local/state/townlight/agent-access/townlight-contracts.json` on Linux/macOS. The directory that holds the sidecar must be writable by the service account; if the sidecar file cannot be created, the application fails to start. A corrupt sidecar is quarantined (`*.corrupt.<timestamp>`) and fails closed (`public_agents_enabled=false`, `delegated_agents_enabled=false`, `ai_training_allowed=false`).
+The sidecar path resolves in this order: `TOWNLIGHT_CONTRACTS_AGENT_ACCESS_PATH`, `TOWNLIGHT_PROFILE_ROOT/agent-access/townlight-contracts.json`, a per-process temporary file when `TOWNLIGHT_CONTRACTS_TESTING=1`, `%LOCALAPPDATA%\CivicSuite\agent-access\townlight-contracts.json` on Windows, and `~/.local/state/townlight/agent-access/townlight-contracts.json` on Linux/macOS. The directory that holds the sidecar must be writable by the service account; if the sidecar file cannot be created, the application fails to start. A corrupt sidecar is quarantined (`*.corrupt.<timestamp>`) and fails closed (`public_agents_enabled=false`, `delegated_agents_enabled=false`, `ai_training_allowed=false`). Once the sidecar exists, it wins over environment defaults; change policy through `PUT /api/v1/agent/policy`.
 
 ## Runtime Discovery Endpoints (unreleased `main`)
 
@@ -42,6 +42,8 @@ The standalone staff API routes (`/api/v1/townlight_contracts/registry`, `GET /a
 
 All public routes and discovery share one per-client sliding-window rate limit (`TOWNLIGHT_CONTRACTS_AGENT_RATE_LIMIT_PER_MINUTE`, default `60` per minute) across `/llms.txt`, `/api/v1/public/openapi.json`, `/`, and `/townlight_contracts`. Exceeding it returns HTTP `429 Too Many Requests` with a `Retry-After` header and `{"error":{"code":"public_rate_limited",...}}`. `/health` and `/robots.txt` are exempt from the public rate limit.
 
+Behind a reverse proxy, run uvicorn with `--proxy-headers --forwarded-allow-ips=<gateway IP>` (never `*`) so the per-client rate limit uses forwarded client addresses instead of a single shared gateway bucket; untrusted peers cannot rotate `X-Forwarded-For` to get fresh buckets.
+
 Turning public agent access off (`public_agents_enabled=false`) returns HTTP `403` with `{"error":{"code":"public_agents_disabled",...}}` on `/`, `/townlight_contracts`, `/llms.txt`, and `/api/v1/public/openapi.json`. Because those are shared public routes, this also blocks human visitors on them until public access is turned back on; `/health`, `/robots.txt`, and the staff-only contract API routes remain available.
 
 ## Level 3 Delegated Agent Access (Operator-Controlled, Default Off)
@@ -64,7 +66,7 @@ The following routes are blocked for delegated `tl_agent_...` Bearer tokens with
 
 - Standalone staff API routes (`/api/v1/townlight_contracts/*`, including persisted contract registry and renewal visibility routes): agent tokens are blocked on all of them. These routes also require the staff-key contract (`X-Townlight-Contracts-Role: staff` and `X-Townlight-Contracts-Staff-Key` matching `TOWNLIGHT_CONTRACTS_STAFF_API_KEY`).
 - Agent Access policy, token, and audit administration (`/api/v1/agent/policy`, `/api/v1/agent/tokens`, `/api/v1/agent/audit`); requires the `X-Townlight-Contracts-Staff-Key` staff key with `X-Townlight-Contracts-Role: staff`
-- API docs (`/openapi.json`, `/docs`, `/redoc`, `/favicon.ico`, `/docs/oauth2-redirect`); agent tokens blocked
+- API docs and blocked docs paths (`/openapi.json`, `/docs`, `/redoc`, `/favicon.ico`, `/docs/oauth2-redirect`); agent tokens blocked
 
 Discovery/health paths (`/health`, `/robots.txt`, `/llms.txt`, `/api/v1/public/openapi.json`), public routes (`/`, `/townlight_contracts`), and the MCP endpoint `/api/v1/agent/mcp` remain reachable with an agent Bearer token.
 

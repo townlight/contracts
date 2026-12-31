@@ -145,7 +145,7 @@ def test_discovery_endpoints_and_public_openapi() -> None:
     assert "Turning public agent access off also returns 403" in llms.text
     assert "Standalone staff API routes" in llms.text
     assert "agent tokens are blocked on all of them" in llms.text
-    assert "API docs (`/openapi.json`, `/docs`, `/redoc`, `/favicon.ico`, `/docs/oauth2-redirect`) are blocked for agent Bearer tokens." in llms.text
+    assert "API docs and blocked docs paths (`/openapi.json`, `/docs`, `/redoc`, `/favicon.ico`, `/docs/oauth2-redirect`) are blocked for agent Bearer tokens." in llms.text
     assert "- `/api/v1/townlight_contracts/registry`\n" not in llms.text
 
     public_openapi = client.get("/api/v1/public/openapi.json")
@@ -201,7 +201,7 @@ def test_discovery_endpoints_and_public_openapi() -> None:
     assert "townlight-windows-v1.13.0.3" in windows["checksums_url"]
     assert "-PassThru" in windows["headless_bootstrap"]
     assert "exit $p.ExitCode" in windows["headless_bootstrap"]
-    assert "API docs (/openapi.json, /docs, /redoc, /favicon.ico, /docs/oauth2-redirect); agent tokens blocked" in manifest[
+    assert "API docs and blocked docs paths (/openapi.json, /docs, /redoc, /favicon.ico, /docs/oauth2-redirect); agent tokens blocked" in manifest[
         "human_only_gates"
     ]
 

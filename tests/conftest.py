@@ -7,6 +7,10 @@ import pytest
 
 os.environ.pop("TOWNLIGHT_PROFILE_ROOT", None)
 os.environ.pop("TOWNLIGHT_CONTRACTS_REGISTRY_DB_URL", None)
+os.environ.pop("TOWNLIGHT_CONTRACTS_PUBLIC_AGENTS_ENABLED", None)
+os.environ.pop("TOWNLIGHT_CONTRACTS_AI_TRAINING_ALLOWED", None)
+os.environ.pop("TOWNLIGHT_CONTRACTS_DELEGATED_AGENTS_ENABLED", None)
+os.environ.pop("TOWNLIGHT_CONTRACTS_AGENT_RATE_LIMIT_PER_MINUTE", None)
 os.environ["TOWNLIGHT_CONTRACTS_AGENT_ACCESS_PATH"] = str(
     Path(tempfile.gettempdir())
     / "townlight-agent-access"
