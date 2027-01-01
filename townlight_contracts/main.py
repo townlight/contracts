@@ -3,9 +3,10 @@
 import os
 from datetime import date
 
-from fastapi import Depends, FastAPI, HTTPException
-from fastapi.responses import HTMLResponse
+from fastapi import Depends, FastAPI, HTTPException, Request
+from fastapi.responses import HTMLResponse, JSONResponse
 from pydantic import BaseModel
+from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from townlight_core import __version__ as TOWNLIGHT_CORE_VERSION
 from townlight_core.auth import staff_key_gate
 
@@ -196,7 +197,24 @@ def records_export(request: RecordsExportRequest) -> dict[str, object]:
 
 
 def _registry_database_url() -> str | None:
-    return os.environ.get("TOWNLIGHT_CONTRACTS_REGISTRY_DB_URL")
+    raw = os.environ.get("TOWNLIGHT_CONTRACTS_REGISTRY_DB_URL")
+    return raw.strip() or None if raw is not None else None
+
+
+@app.exception_handler(IntegrityError)
+async def _handle_integrity_error(_request: Request, _exc: IntegrityError) -> JSONResponse:
+    return JSONResponse(
+        status_code=409,
+        content={"detail": {"message": "Concurrent or conflicting contract registry write.", "fix": "Retry the request."}},
+    )
+
+
+@app.exception_handler(SQLAlchemyError)
+async def _handle_sqlalchemy_error(_request: Request, _exc: SQLAlchemyError) -> JSONResponse:
+    return JSONResponse(
+        status_code=503,
+        content={"detail": {"message": "Contract registry persistence is temporarily unavailable.", "fix": "Check database health and retry."}},
+    )
 
 
 def _get_registry_repository() -> ContractRegistryRepository:
